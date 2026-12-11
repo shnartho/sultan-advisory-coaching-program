@@ -1,0 +1,28 @@
+name: Python Exercise Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10', '3.11']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Run Month 1 Session 3 Exercise
+      run: |
+        cd month-1/session-3/exercises
+        python3 python_exercise.py
+    
+    - name: Verify JSON output
+      run: |
+        python3 -c "import json; json.load(open('month-1/session-3/exercises/startup_simulation.json'))"
+        echo "✅ JSON output valid"
